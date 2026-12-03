@@ -7,6 +7,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.itera.pam.p9.hasCameraPermission
 
 // Hands-on 2: Permission Check (Platform-Aware)
 // `hasCameraPermission()` sudah diimplementasikan lewat expect/actual: cek
@@ -22,7 +23,12 @@ import androidx.compose.ui.unit.dp
 fun Handson2Screen() {
     Column(modifier = Modifier.padding(16.dp)) {
         Text("Hands-on 2: Permission Check")
-        Text("Status izin kamera: ???") // TODO 2 & 3
+        val izinKamera = hasCameraPermission()
+        Text("Status izin kamera: ${if (izinKamera) "DIIZINKAN" else "BELUM DIIZINKAN"}")
+        Text(
+            if (izinKamera) "Kamera siap dipakai."
+            else "Aplikasi belum punya izin kamera. Berikan izin lewat Pengaturan."
+        )
         Button(onClick = { /* simulasi tombol minta izin, di luar cakupan hands-on ini */ }) {
             Text("Simulasikan Minta Izin")
         }
