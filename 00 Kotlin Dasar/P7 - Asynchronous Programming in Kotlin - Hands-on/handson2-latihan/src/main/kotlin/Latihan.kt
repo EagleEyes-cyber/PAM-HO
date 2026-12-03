@@ -29,5 +29,14 @@ fun main() = runBlocking {
     // TODO 3: Ambil hasil total dari Deferred tersebut dengan await(),
     //         lalu cetak "Total belanja: Rp<total>".
 
-    // Kode kamu di sini...
+    launch {
+        writeAccessLog("Checkout dimulai")
+    }
+
+    val totalDeferred = async {
+        calculateTotalPrice(prices)
+    }
+
+    val total = totalDeferred.await()
+    println("Total belanja: Rp$total")
 }
