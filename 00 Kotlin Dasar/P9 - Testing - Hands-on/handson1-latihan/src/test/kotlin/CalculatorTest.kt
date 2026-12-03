@@ -23,7 +23,10 @@ class CalculatorTest {
         // TODO 2 (Act): panggil calculator.add(a, b) dan simpan hasilnya
         // TODO 3 (Assert): assertEquals(5, hasil)
 
-        fail("TODO: lengkapi testAdd()")
+        val a = 2
+        val b = 3
+        val hasil = calculator.add(a, b)
+        assertEquals(5, hasil)
     }
 
     @Test
@@ -31,7 +34,10 @@ class CalculatorTest {
     fun testSubtractNegativeResult() {
         // TODO: lakukan Arrange-Act-Assert untuk memverifikasi 3 - 5 = -2
 
-        fail("TODO: lengkapi testSubtractNegativeResult()")
+        val a = 3
+        val b = 5
+        val hasil = calculator.subtract(a, b)
+        assertEquals(-2, hasil)
     }
 
     @Test
@@ -39,6 +45,9 @@ class CalculatorTest {
     fun testDivide() {
         // TODO: lakukan Arrange-Act-Assert untuk memverifikasi 10 / 2 = 5
 
-        fail("TODO: lengkapi testDivide()")
+        val a = 10
+        val b = 2
+        val hasil = calculator.divide(a, b)
+        assertEquals(5, hasil)
     }
 }
