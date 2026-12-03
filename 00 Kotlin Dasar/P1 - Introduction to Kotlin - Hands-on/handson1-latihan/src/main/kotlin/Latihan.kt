@@ -13,7 +13,8 @@ fun describeProfile(nama: String, umur: Int?, kota: String = "Tidak diketahui"):
     //   "Nama: <nama>, Umur: <umurText>, Kota: <kota>"
     //   Gunakan string template ($nama, dst), bukan concatenation (+)
 
-    return ""
+    val umurText = umur?.let { "$it tahun" } ?: "umur tidak diketahui"
+    return "Nama: $nama, Umur: $umurText, Kota: $kota"
 }
 
 fun main() {
