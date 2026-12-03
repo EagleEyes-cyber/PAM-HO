@@ -15,7 +15,12 @@ fun main() {
     // TODO 3: Iterasi `memberProperties` dari KClass tersebut, cetak `.name`
     //         setiap property (gunakan import kotlin.reflect.full.memberProperties di atas)
 
-    // Kode kamu di sini...
+    val kelas = product::class
+    println("Kelas: ${kelas.simpleName}")
+    println("Properties:")
+    for (property in kelas.memberProperties) {
+        println("- ${property.name}")
+    }
 
     // Output yang diharapkan:
     // Kelas: Product
